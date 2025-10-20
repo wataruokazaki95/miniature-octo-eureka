@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>じぶんマネジメントプログラム</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-base: 'Noto Sans JP', sans-serif;
+            --color-text: #333;
+            --color-dark-blue: #34495e; /* Softer Dark Blue */
+            --color-accent: #3498db;      /* Main Light Blue */
+            --color-accent-light: #a9cce3; /* Pale Blue for highlights */
+            --color-bg: #FFFFFF;
+            --color-bg-alt: #F7F8FA;
+            --gradient-cta: linear-gradient(90deg, #5dade2 0%, #3498db 100%); /* Blue Gradient */
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: var(--font-base);
+            line-height: 1.8;
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-bg-alt {
+            background-color: var(--color-bg-alt);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-base);
+            font-weight: 700;
+            line-height: 1.5;
+            color: var(--color-dark-blue);
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 60px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-cta);
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--color-accent);
+            padding-left: 15px;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 1.5em;
+        }
+
+        strong {
+            background: linear-gradient(transparent 60%, var(--color-accent-light) 60%);
+            font-weight: 700;
+            color: var(--color-dark-blue);
+        }
+
+        .hero {
+            background-color: var(--color-dark-blue);
+            color: white;
+            padding: 80px 25px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: white;
+            margin: 0;
+            line-height: 1.4;
+        }
+
+        .hero .catch-copy {
+            font-size: 1.1rem;
+            color: white;
+            opacity: 0.9;
+            margin-top: 20px;
+        }
+
+        ul.checklist {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul.checklist li {
+            position: relative;
+            padding-left: 2em;
+            margin-bottom: 1.2em;
+            font-size: 1.1rem;
+        }
+
+        ul.checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-light);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border-bottom: 1px solid #f0f0f0;
+            padding: 20px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--color-bg-alt);
+            font-weight: 700;
+            white-space: nowrap;
+            width: 1%;
+        }
+        
+        tr:last-child th, tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cta-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--gradient-cta);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 22px 65px;
+            border-radius: 50px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 35px rgba(52, 152, 219, 0.4);
+        }
+        
+        .cta-button::after {
+            content: '→';
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .cta-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+        
+        .note {
+            font-size: 0.9rem;
+            color: #555;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--color-bg-alt);
+        }
+
+        .closing-message {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-dark-blue);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .section { padding: 60px 0; }
+            .hero { padding: 60px 25px; }
+            .hero h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .cta-button { font-size: 1.2rem; padding: 20px 40px;}
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. メインタイトル＋キャッチコピー -->
+    <header class="hero">
+        <h1>じぶんマネジメントプログラム</h1>
+        <p class="catch-copy">― やる気に左右されず、自分をうまく動かす方法を身につける2ヶ月 ―</p>
+    </header>
+
+    <div class="container">
+        <!-- 2. 導入ストーリー -->
+        <section class="section">
+            <p style="font-size: 1.2rem; text-align: center; font-weight: 500;">やる気があるのに、動けない日ってありませんか？<br>
+            頭ではわかっているのに、体がついてこない。<br>
+            そんな自分に、モヤモヤを抱えながらも、気づけば1日が終わっている。</p>
+            <p style="text-align: center;">ぼくもずっとそうでした。</p>
+            <p style="text-align: center;">時間があればゴロゴロしたい。<br>
+            動画やSNSを見始めたら止まらない。<br>
+            「いつかやりたい」と思っていたことは、<br>
+            “やらなきゃいけないこと”に埋もれて、後回し。</p>
+        </section>
+    </div>
+
+    <!-- 3. 過去の悩み -->
+    <div class="section section-bg-alt">
+        <div class="container">
+            <h2>毎日が“もったいない”の連続だった</h2>
+            <p>やりたいことがあるのに、やる気が出ない。<br>
+            新しい挑戦をしたいのに、怖くて動けない。<br>
+            そして、「自分は意志が弱い」と決めつけていました。</p>
+        </div>
+    </div>
+
+    <!-- 4. 気づきと変化 -->
+    <div class="section">
+        <div class="container">
+            <h2>意志の弱さではなく、<br>“自分システム”の無理解だった</h2>
+            <p>でも本当は、意志が弱いんじゃありません。<br>
+            ただ、“自分というシステム”を理解していなかっただけなんです。</p>
+            <p>ある日、「自分を分析してみよう」と思い立ちました。<br>
+            ネガティブになるときの共通点。集中できる時間帯。やる気が出ないときのパターン。</p>
+            <p>それを一つずつ整理していくうちに、“感情や行動には、ちゃんと法則がある”ことに気づいたんです。</p>
+            <p>「やる気が出ない」も、「怠けてる」も、原因がわかればコントロールできる。<br>
+            そしてそれは、根性ではなく<strong>“仕組み”</strong>で変えられる。</p>
+            <p>そこから、ぼくの毎日が大きく変わっていきました。</p>
+        </div>
+    </div>
+
+    <!-- 5. 得られた成果 -->
+    <div class="section section-bg-alt">
+        <div class="container">
+            <h2>「自分の扱い方」を知るだけで、<br>人生はスムーズに回り始める</h2>
+            <h3>無理なく継続できるようになったこと</h3>
+            <ul class="checklist">
+                <li>毎日22時まで働いていた生活が、今では夕方で仕事を終えられる</li>
+                <li>発信・運動・読書を、無理なく継続できるようになった</li>
+                <li>感情の波に振り回されず、1日を気持ちよく締めくくれる</li>
+            </ul>
+            <br>
+            <h3>その結果、生まれた変化</h3>
+            <ul class="checklist">
+                <li>Amazon Kindle「キャリア」カテゴリで1位を獲得</li>
+                <li>フォロワー12万人のインフルエンサーの講座で講師登壇</li>
+                <li>1,500人規模コミュニティで講師登壇</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- CTA 1回目 -->
+    <div class="cta-section">
+            <a href="https://forms.gle/dc46NNduR4vpRGmk8" class="cta-button">お申し込みはこちら</a>
+            <p class="cta-note">※定員に達し次第締切となります。<br>※お申し込み後、個別で決済リンクをお送りします。</p>
+        </div>
+    </div>
+
+    <!-- 6. 読者の悩み代弁 -->
+    <div class="section">
+        <div class="container">
+            <h2>もし、ひとつでも当てはまるなら</h2>
+            <ul class="checklist">
+                <li>自己管理能力を高めたい</li>
+                <li>感情に振り回されず、行動を安定させたい</li>
+                <li>毎日をごきげんで過ごしたい</li>
+                <li>今よりももっと成果を出したい</li>
+                <li>自分に自信を持ちたい</li>
+            </ul>
+            <p style="text-align: center; font-weight: 700; font-size: 1.1rem;">あなたに足りないのは「努力」ではありません。<br>
+            必要なのは、<strong>自分というシステムを理解して、うまく動かすこと</strong>です。</p>
+        </div>
+    </div>
+
+    <!-- 7. 想い・メッセージ -->
+    <div class="section section-bg-alt">
+        <div class="container">
+            <h2>怠惰な自分でも、うまくやれる</h2>
+            <p>ぼくが怠惰だったことは、今でも変わりません（笑）<br>
+            でも、そんな自分でもうまくやれる“方法”を知っています。</p>
+            <p>それを必要としている人に届けたい。<br>
+            この想いで作ったのが、この【じぶんマネジメントプログラム】です。</p>
+        </div>
+    </div>
+
+    <!-- 8. 講座概要（カリキュラム表） -->
+    <div class="section">
+        <div class="container">
+            <h2>講座概要</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>回</th>
+                        <th>テーマ</th>
+                        <th>内容</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>第1回</th>
+                        <td>理想と現状の可視化</td>
+                        <td>理想の1日と現実の1日を比較し、目的地と出発点を明確にする</td>
+                    </tr>
+                    <tr>
+                        <th>第2回</th>
+                        <td>自己分析</td>
+                        <td>集中・感情・行動パターンを見える化し、自分のスイッチを発見</td>
+                    </tr>
+                    <tr>
+                        <th>第3回</th>
+                        <td>行動設計</td>
+                        <td>理想と現実の差を“構造”で埋め、無理なく続く仕組みを設計</td>
+                    </tr>
+                    <tr>
+                        <th>第4回</th>
+                        <td>習慣化・統合</td>
+                        <td>習慣を定着させ、「自分の取扱説明書」を完成させる</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="note">💬 各回の間には、<strong>個別コーチング（30分×4回）</strong>を実施。<br>
+            グループでは気づき、個別では深掘る。行動と感情の両面をサポートします。</p>
+        </div>
+    </div>
+
+    <!-- 9. 実績 -->
+    <div class="section section-bg-alt">
+        <div class="container">
+            <h2>実績</h2>
+            <ul class="checklist">
+                <li>営業・教育・コーチングで<strong>800人以上</strong>の人生の転機をサポート</li>
+                <li><strong>Kindle「キャリア」カテゴリ1位</strong>を獲得</li>
+                <li><strong>フォロワー12万人のインフルエンサーの講座で講師登壇</strong></li>
+                <li><strong>1,500人規模コミュニティで講師登壇</strong></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 10. 対象者リスト -->
+    <div class="section">
+        <div class="container">
+            <h2>こんな方におすすめです</h2>
+            <ul class="checklist">
+                <li>やる気や感情に左右されやすい</li>
+                <li>自分の行動が安定しない</li>
+                <li>習慣が続かない</li>
+                <li>目標があるのに、なかなか動けない</li>
+                <li>自分らしい働き方・暮らし方をつくりたい</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 11. 日程・詳細・価格 -->
+    <div class="section section-bg-alt">
+        <div class="container">
+            <h2>日程・詳細</h2>
+            <p style="text-align: center; font-weight: 700;"><strong>開催スケジュール（全4回・オンライン）</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>回</th>
+                        <th>日時</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th>第1回</th>
+                        <td>2025年11月11日（火）10:00〜12:00</td>
+                    </tr>
+                    <tr>
+                        <th>第2回</th>
+                        <td>2025年11月25日（火）10:00〜12:00</td>
+                    </tr>
+                    <tr>
+                        <th>第3回</th>
+                        <td>2025年12月9日（火）10:00〜12:00</td>
+                    </tr>
+                    <tr>
+                        <th>第4回</th>
+                        <td>2025年12月23日（火）10:00〜12:00</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="note">※各回の間に、30分の個別コーチング（オンライン）を行います。</p>
+            
+            <br>
+            <ul class="checklist">
+                <li>🗓 開催期間：<strong>2025年11月〜12月（全2ヶ月）</strong></li>
+                <li>💻 形式：オンライン（Zoom）</li>
+                <li>👥 定員：<strong>3名限定（少人数モニター）</strong></li>
+                <li>💰 参加費：<strong>19,800円（税込）［モニター特別価格］</strong></li>
+                <li>🗒 条件：受講後にアンケート・簡単な感想提出をお願いします</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 12. お申し込み（CTA＋注意文） -->
+    <div class="cta-section">
+        <div class="container">
+            <h2>お申し込み</h2>
+            <p style="text-align: center;">モニター募集のため、定員は<strong>3名限定</strong>です。<br>
+            お申し込みをいただいた方には、個別で決済リンクをお送りします。</p>
+            <a href="https://forms.gle/dc46NNduR4vpRGmk8" class="cta-button">お申し込みはこちら</a>
+            <p class="cta-note">※定員に達し次第締切となります。<br>※お申し込み後、個別で決済リンクをお送りします。</p>
+        </div>
+    </div>
+
+    <!-- 13. 余韻・クロージングメッセージ -->
+    <div class="section">
+        <div class="container">
+            <p class="closing-message">この2ヶ月で、自分を否定せずに前へ進むための<br>“地図”を手に入れてください。</p>
+        </div>
+    </div>
+
+</body>
+</html>
